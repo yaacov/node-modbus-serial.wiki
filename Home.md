@@ -1,42 +1,47 @@
-# modbus-serial master
-A pure JavaScript implemetation of MODBUS-RTU (and TCP) master for NodeJS
+# modbus-serial
 
-[![npm](https://img.shields.io/npm/v/npm.svg)](https://www.npmjs.com/package/modbus-serial)
+A pure JavaScript implementation of MODBUS-RTU (Serial and TCP) for NodeJS.
+
+[![NPM download](https://img.shields.io/npm/dm/modbus-serial.svg)](http://www.npm-stats.com/~packages/modbus-serial)
+[![NPM version](https://badge.fury.io/js/modbus-serial.png)](http://badge.fury.io/js/modbus-serial)
 [![Build Status](https://travis-ci.org/yaacov/node-modbus-serial.svg?branch=master)](https://travis-ci.org/yaacov/node-modbus-serial)
 
-This class makes ModbusRTU (and TCP) calls fun and easy.
 
 Modbus is a serial communications protocol, first used in 1979.
 Modbus is simple and robust, openly published, royalty-free and
 easy to deploy and maintain.
 
+**This package makes Modbus calls and serve fun and easy.**
+
 ----
 
-- [Install](#install)
 - [What can I do with this module ?](#what-can-i-do-with-this-module-)
 - [Compatibility](#compatibility)
+- [Examples](#examples)
+- [Methods](https://github.com/yaacov/node-modbus-serial/wiki/Methods)
 
 ----
 
 #### Install
 
-```
-npm install modbus-serial
-```
+    npm install modbus-serial
+
+try these options on npm install to build, if you have problems to install
+
+    --unsafe-perm --build-from-source
 
 For use over serial port (ModbusRTU), also install node-serialport:
-```
-npm install serialport
-```
 
-#### What can I do with this module ?
+    npm install serialport@4.0.7
+
+
+#### What can I do with this module?
 
 This class makes it fun and easy to communicate with electronic
 devices such as irrigation controllers, protocol droids and robots.
-It talks with devices that use a serial line (e.g. RS485, RS232).
+It talks to devices that use a serial line (e.g. RS485, RS232).
 Many industrial electronic devices implement modbus.
-Arduino can also talk modbus and you can control your projects and robots
-using modbus.
+Arduino can also talk modbus and you can control your projects and robots using modbus.
 
 Arduino libraries for modbus slave:
 * https://github.com/yaacov/arduino-modbus-slave
@@ -50,7 +55,7 @@ Node Modbus-WebSocket bridge:
 
 #### Compatibility
 
-###### This class implements:
+###### This classes are implemented:
 
 * FC1 "Read Coil Status"
 * FC2 "Read Input Status"
@@ -61,11 +66,19 @@ Node Modbus-WebSocket bridge:
 * FC15 "Force Multiple Coil"
 * FC16 "Preset Multiple Registers"
 
-###### Connects types:
+###### Client Serial:
 
-* modbus-RTU (modbus-rtu): Over serial line [require node serialport].
-* modbus-ASCII (modbus-ascii): Over serial line [require node serialport].
-* modbus-TCP (modbus-tcp): Over TCP/IP line.
-* modbus-RTU (telnet): Over Telnet server, TCP/IP serial bridge.
-* modbus-RTU (buffered): Over buffered serial line [require node serialport].
-* modbus-RTU (C701): Over C701 server, commercial UDP to serial bridge.
+* modbus-RTU (SerialPort): Over serial line [require node serialport].
+* modbus-RTU (RTUBufferedPort): Over buffered serial line [require node serialport].
+* modbus-ASCII (AsciiPort): Over serial line [require node serialport].
+
+###### Client TCP:
+
+* modbus-TCP (TcpPort): Over TCP/IP line.
+* modbus-RTU (UdpPort): Over C701 server, commercial UDP to serial bridge.
+* modbus-RTU (TcpRTUBufferedPort): Over TCP/IP line, TCP/IP serial RTU buffered device.
+* modbus-RTU (TelnetPort): Over Telnet server, TCP/IP serial bridge.
+
+###### Server
+
+* modbus-TCP (ServerTCP): Over TCP/IP line.
