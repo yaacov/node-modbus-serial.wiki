@@ -1,4 +1,4 @@
-#### Examples - sever
+#### Examples - server
 ----
 
 ###### ModbusTCP Server
