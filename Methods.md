@@ -149,7 +149,8 @@ client.writeFC3(1, 10, 8, function(err, data) {
             console.log(err);
       } else {
             console.log(data);
-      });
+      }
+});
 ```
 
 ----
