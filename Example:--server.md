@@ -22,7 +22,7 @@ var serverTCP = new ModbusRTU.ServerTCP(vector, {host: '0.0.0.0'});
 ----
 
 
-###### ModbusTCP Server - managing multiples functions at the same time
+###### ModbusRTU Server - managing multiples functions at the same time
 You need a way to have a mutex, semaphore or something to make your RTU only running at one time.
 [You need a async queue.](http://caolan.github.io/async/v3/docs.html#queue)
 
