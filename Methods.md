@@ -157,14 +157,14 @@ client.writeFC3(1, 10, 8, function(err, data) {
 ##### .open(callback)
       Opens a modbus connection using the given serial port.
 
-*callback {function}:* (optional)
+*callback {function}:*
 Called when a connection has been opened.
 
 ----
 ##### .close(callback)
       Closes a modbus connection using the given serial port.
 
-*callback {function}:* (optional)
+*callback {function}:*
 Called when a connection has been closed.
 
 ----
